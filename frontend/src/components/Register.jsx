@@ -23,7 +23,7 @@ const Register = ({ setToken, setUser }) => {
       localStorage.setItem('token', res.data.token)
       setToken(res.data.token)
       setUser(res.data.user)
-      navigate('/')
+      navigate('/login')
     } catch (err) {
       alert('Registration failed')
     } finally {

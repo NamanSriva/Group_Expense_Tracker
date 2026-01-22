@@ -45,7 +45,8 @@ const GroupDetails = ({ token, user, setToken, setUser }) => {
 
   const fetchBalances = async () => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/expenses/balances/${id}`, { headers: { Authorization: `Bearer ${token}` }, timeout: 5000 })
+      const res = await axios.get(`http://localhost:5000/api/expenses/balances/${id}`, {
+          headers: { Authorization: `Bearer ${token}` }, timeout: 5000 })
       console.log('Balances:', res.data)
       setBalances(res.data)
     } catch (err) {
@@ -55,7 +56,8 @@ const GroupDetails = ({ token, user, setToken, setUser }) => {
 
   const fetchSettlements = async () => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/expenses/settlements/${id}`, { headers: { Authorization: `Bearer ${token}` }, timeout: 5000 })
+      const res = await axios.get(`http://localhost:5000/api/expenses/settlements/${id}`, { 
+        headers: { Authorization: `Bearer ${token}` }, timeout: 5000 })
       setSettlements(res.data)
     } catch (err) {
       console.error('Error fetching settlements:', err)
@@ -275,7 +277,7 @@ const GroupDetails = ({ token, user, setToken, setUser }) => {
               Split:
               {expense.splits.map(s => (
                 <Typography
-                  key={s.user._id}
+                  key={s.user ? s.user._id : 'unknown'}
                   component="span"
                   sx={{
                     ml: 1,
@@ -286,7 +288,7 @@ const GroupDetails = ({ token, user, setToken, setUser }) => {
                     fontSize: '0.75rem'
                   }}
                 >
-                  {s.user.name}: ₹{s.amount}
+                  {s.user ? s.user.name : 'Unknown'}: ₹{s.amount}
                 </Typography>
               ))}
             </Typography>
